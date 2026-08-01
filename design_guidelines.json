@@ -1,0 +1,181 @@
+{
+  "app_name": "CareShare Aggregator",
+  "personality": "1 iOS-Native Clean",
+  "personality_one_liner": "A calm, highly functional, and trustworthy medical equipment sharing platform designed for clarity and ease of use.",
+  "color": {
+    "surface": "#FFFFFF",
+    "onSurface": "#1C1C1E",
+    "surfaceSecondary": "#F2F4F7",
+    "onSurfaceSecondary": "#3A3A3C",
+    "surfaceTertiary": "#E5E9F0",
+    "onSurfaceTertiary": "#4B5563",
+    "surfaceInverse": "#1C1C1E",
+    "onSurfaceInverse": "#FFFFFF",
+    "brand": "#005B96",
+    "brandPrimary": "#0066CC",
+    "onBrandPrimary": "#FFFFFF",
+    "brandSecondary": "#4A90E2",
+    "onBrandSecondary": "#FFFFFF",
+    "brandTertiary": "#E5F0FA",
+    "onBrandTertiary": "#005B96",
+    "success": "#34C759",
+    "onSuccess": "#FFFFFF",
+    "warning": "#FF9500",
+    "onWarning": "#FFFFFF",
+    "error": "#FF3B30",
+    "onError": "#FFFFFF",
+    "info": "#007AFF",
+    "onInfo": "#FFFFFF",
+    "border": "#E5E5EA",
+    "borderStrong": "#C7C7CC",
+    "divider": "#E5E5EA"
+  },
+  "typography": {
+    "displayFontFamily": "PlusJakartaSans-Medium",
+    "textFontFamily": "PlusJakartaSans-Regular",
+    "scale": {
+      "sm": 12,
+      "base": 14,
+      "lg": 16,
+      "xl": 20,
+      "2xl": 24
+    }
+  },
+  "spacing": {
+    "rule": "Generous padding around content, use 8pt grid, sticky CTAs with safe-area clearance at the bottom, cards fill horizontal space (single column mostly to ensure readability).",
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "2xl": 32,
+    "3xl": 48
+  },
+  "radius_tokens": {
+    "sm": 6,
+    "md": 12,
+    "lg": 20,
+    "pill": 999
+  },
+  "shadow_tier": "1",
+  "navigation": "bottom_tabs_for_patient_and_stack_only_for_ngo",
+  "icon_set": "Ionicons",
+  "glassmorphism": {
+    "enabled": true,
+    "do's": [
+      "Use frosted glass on the bottom tab bar",
+      "Use glass on sticky headers over scrolling content",
+      "Use glass on sticky primary CTAs (e.g., 'Add to Cart' or 'Checkout')",
+      "Use translucent tinted base (>=70% opacity) under glass for readability"
+    ],
+    "dont's": [
+      "Never apply glass to list rows, chips, form inputs, or regular cards",
+      "Don't stack more than 2 glass surfaces per screen"
+    ]
+  },
+  "platform_libraries": {
+    "glass": {
+      "ios": "expo-glass-effect",
+      "android": "expo-blur",
+      "low_end_android_fallback": "solid surfaceSecondary"
+    },
+    "image": "expo-image",
+    "blur": "expo-blur",
+    "bottom_sheet": "@gorhom/bottom-sheet",
+    "animation": "react-native-reanimated",
+    "gesture": "react-native-gesture-handler"
+  },
+  "screens": [
+    {
+      "name": "Patient Login / Register",
+      "purpose": "Secure authentication with mobile OTP, name, and address collection.",
+      "states": {
+        "loading": "Centered spinner",
+        "empty": "N/A",
+        "error": "Readable inline message with retry prompt"
+      },
+      "layout": "Top greeting header, clean single-column form with labels above inputs. Sticky 'Send OTP' / 'Verify' button at bottom using KeyboardAvoidingView. Minimal visual decoration; primarily functional."
+    },
+    {
+      "name": "NGO Admin Login",
+      "purpose": "Dedicated secure entry for NGO staff with hero illustration.",
+      "states": {
+        "loading": "Centered spinner",
+        "empty": "N/A",
+        "error": "Error modal or inline text"
+      },
+      "layout": "Hero image slot (calm doctor/healthcare worker) with vertical gradient scrim at the top. Simple email/password inputs with a sticky login button at the bottom."
+    },
+    {
+      "name": "Patient Discover",
+      "purpose": "Public discovery feed of available and unavailable medical equipment.",
+      "states": {
+        "loading": "Skeleton list of cards",
+        "empty": "Empty box illustration with 'No equipment available at the moment' text.",
+        "error": "Error message with 'Tap to Retry' primary button."
+      },
+      "layout": "Greeting area with search bar. Vertical list of equipment cards. Each card displays an image, title, and a prominent availability pill (Success/Green for In-Stock, Error/Red for Out-of-Stock). Unavailable items are dimmed."
+    },
+    {
+      "name": "Cart & Checkout",
+      "purpose": "Review selected medical equipment and finalize the 0-fee request.",
+      "states": {
+        "loading": "Centered spinner during checkout API call",
+        "empty": "Empty box illustration with 'Your cart is empty' and a CTA to 'Browse Equipment'",
+        "error": "Checkout failed alert with 'Try Again' button"
+      },
+      "layout": "List of selected items at the top. Cost breakdown showing '0 fees' prominently. Sticky primary CTA 'Submit Request' at the bottom of the screen."
+    },
+    {
+      "name": "NGO Inventory Dashboard",
+      "purpose": "Manage medical equipment inventory with CRUD capabilities.",
+      "states": {
+        "loading": "Skeleton inventory list",
+        "empty": "Empty state illustration with 'Add your first equipment' CTA",
+        "error": "Error fetching inventory with 'Retry' CTA"
+      },
+      "layout": "Top KPI summary cards (Total Items, In-Stock, Lent Out). Quick action FAB (+ Add Item) with glass blur. List of items showing images, quantities, and status pills. Tapping an item opens a bottom sheet to Edit/Delete."
+    },
+    {
+      "name": "Requests List (Dual View)",
+      "purpose": "Track request lifecycle for patients (status tracking) and NGOs (Accept/Deny actions).",
+      "states": {
+        "loading": "Skeleton list rows",
+        "empty": "Empty box illustration indicating no requests found.",
+        "error": "Network error with 'Retry' button"
+      },
+      "layout": "Segmented controls for tabs (Pending, Active, Completed). For patients: clear status pills (Pending, Approved). For NGOs: actionable swipeable list items or cards with side-by-side 'Accept' (success color) and 'Deny' (error color) outline buttons."
+    }
+  ],
+  "images": {
+    "ngo_login_hero": {
+      "url": "https://images.unsplash.com/photo-1612531386530-97286d97c2d2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzV8MHwxfHNlYXJjaHwyfHxjYWxtJTIwZG9jdG9yJTIwaGVhbHRoY2FyZSUyMHdvcmtlcnxlbnwwfHx8fDE3ODU1ODA1MDJ8MA&ixlib=rb-4.1.0&q=85",
+      "alt": "Healthcare professional looking calm"
+    },
+    "patient_discover_hero": {
+      "url": "https://images.unsplash.com/photo-1710074213379-2a9c2653046a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2OTF8MHwxfHNlYXJjaHwyfHxtZWRpY2FsJTIwZXF1aXBtZW50JTIwcGF0aWVudCUyMGhvc3BpdGFsfGVufDB8fHx8MTc4NTU4MDUwMXww&ixlib=rb-4.1.0&q=85",
+      "alt": "Clean hospital room with medical bed"
+    },
+    "empty_state_box": {
+      "url": "https://images.unsplash.com/photo-1624137527136-66e631bdaa0e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w8NTYxOTF8MHwxfHNlYXJjaHwyfHxlbXB0eSUyMGJveCUyMGRlbGl2ZXJ5JTIwcGFja2FnZXxlbnwwfHx8fDE3ODU1ODA1MDJ8MA&ixlib=rb-4.1.0&q=85",
+      "alt": "Clean cardboard box empty state"
+    }
+  },
+  "haptics": {
+    "primary_button_press": "impactLight",
+    "tab_change": "selection",
+    "add_to_cart": "notificationSuccess",
+    "status_change_accept": "notificationSuccess",
+    "status_change_deny": "notificationWarning"
+  },
+  "instructions_to_main_agent": [
+    "Strictly follow the '1 iOS-Native Clean' personality with a calm medical blue palette (#0066CC primary). Avoid any purple, violet, indigo, or navy out-of-bounds colors.",
+    "Implement the bottom tab bar for the Patient interface and stack-based navigation for the NGO Admin area.",
+    "Ensure the CTA buttons ('Add to Cart', 'Submit Request', 'Verify') are sticky at the bottom with proper safe-area clearance and avoid being buried inside scroll views.",
+    "For the equipment lists, clearly differentiate available items from unavailable ones using opacity (dimming) and bright status pills (Green for available, Red for unavailable).",
+    "Remember to include a vertical gradient scrim (transparent to surfaceInverse) whenever text is overlaid on the hero images.",
+    "Use 'PlusJakartaSans' limited to weight 400 (Regular) and 500 (Medium) - never use weights 600 or above for any text element.",
+    "Integrate haptic feedback for key actions: adding to cart, accepting/denying requests, and submitting OTP.",
+    "For NGO Inventory Dashboard, use top KPI cards (Total, In-Stock, Lent Out) to give an immediate operational overview, matching best practices found during web research."
+  ]
+}
